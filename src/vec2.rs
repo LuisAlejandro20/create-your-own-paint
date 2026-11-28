@@ -1,4 +1,5 @@
 use std::ops::{Add, Sub, Mul};
+use std::fmt;
 /// A 2D Vector, used for positions and sizes on screen.
 #[derive(Clone, Copy, Debug, PartialEq)]
 pub struct Vec2 {
@@ -41,5 +42,11 @@ impl Mul<f32> for Vec2 {
     type Output = Vec2;
     fn mul(self, k: f32) -> Vec2 {
         Vec2::new(self.x * k, self.y * k)
+    }
+}
+
+impl fmt::Display for Vec2 {
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
+        write!(f, "({}, {})", self.x, self.y)
     }
 }
