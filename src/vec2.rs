@@ -17,10 +17,20 @@ impl Vec2 {
     pub fn dot(self, other: Vec2) -> f32 {
         self.x * other.x + self.y * other.y
     }
+
     pub fn length(self) -> f32 {
         //let value = self.x * self.x + self.y * self.y;
         //value.sqrt()
         self.dot(self).sqrt()
+    }
+
+    pub fn normalize(self) -> Result<Vec2, String> {
+        let len = self.length();
+        if len == 0.0 {
+            Err(String::from("Cannot normalize the zero vector"))
+        } else {
+            Ok(Vec2::new(self.x / len, self.y / len))
+        }
     }
 }
 
