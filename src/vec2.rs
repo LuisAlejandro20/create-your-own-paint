@@ -1,3 +1,4 @@
+use std::ops::{Add, Sub};
 /// A 2D Vector, used for positions and sizes on screen.
 #[derive(Clone, Copy, Debug, PartialEq)]
 pub struct Vec2 {
@@ -22,3 +23,16 @@ impl Vec2 {
     }
 }
 
+impl Add for Vec2 {
+    type Output = Vec2;
+    fn add(self, other: Vec2) -> Vec2 {
+        Vec2::new(self.x + other.x, self.y + other.y)
+    }
+}
+
+impl Sub for Vec2 {
+    type Output = Vec2;
+    fn sub(self, other: Vec2) -> Vec2 {
+        Vec2::new(self.x - other.x, self.y - other.y)
+    }
+}
