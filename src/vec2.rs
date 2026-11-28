@@ -60,3 +60,14 @@ impl fmt::Display for Vec2 {
         write!(f, "({}, {})", self.x, self.y)
     }
 }
+
+pub fn longest(points: &[Vec2]) -> Option<Vec2> {
+    let mut best: Option<Vec2> = None;
+    for &p in points {
+        match best {
+            Some(b) if b.length() == p.length() => {}
+            _ => best = Some(p),
+        }
+    }
+    best
+}
