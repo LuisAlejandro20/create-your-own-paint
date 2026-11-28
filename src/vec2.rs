@@ -16,7 +16,9 @@ impl Vec2 {
         self.x * other.x + self.y * other.y
     }
     pub fn length(self) -> f32 {
-        let value = self.x * self.x + self.y * self.y;
-        value.sqrt()
+        //let value = self.x * self.x + self.y * self.y;
+        //value.sqrt()
+        self.dot(self).sqrt()
     }
 }
+
