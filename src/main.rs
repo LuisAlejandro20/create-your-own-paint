@@ -1,28 +1,21 @@
+mod image;
+#[allow(dead_code)]
 use byop::vec2::{Vec2, longest};
+use image::Image;
 
-fn main() {
-    let a = Vec2::new(3.0, 4.0);
-    let b = Vec2::new(1.0, 2.0);
+fn main() -> std::io::Result<()> {
+    let mut image = Image::new(300, 200);
 
-    println!("a = {a}, b = {b}");
-    println!("a + b = {}", a + b);
-    println!("a - b = {}", a - b);
-    println!("a * 2 = {}", a * 2.0);
-    println!("a . b = {}", a.dot(b));
-    println!("|a| = {}", a.length());
-
-    match a.normalize() {
-        Ok(n) => println!("a normalized = {n}"),
-        Err(e) => println!("error: {e}"),
-    }
-    match Vec2::ZERO.normalize() {
-        Ok(n) => println!("zero normalized = {n}"),
-        Err(e) => println!("error: {e}"),
+    for y in 0..image.height {
+        for x in 0..image.width {
+            let shade = (x * 255 / image.width) as u8;
+            image.set_pixel(x, y, shade, shade, shade);
+        }
     }
 
-    match longest(&[a, b]) {
-        Some(p) => println!("longest = {p}"),
-        None => println!("no points"),
-    }
-    println!("longest of nothing = {:?}", longest(&[]));
+    image.fill_rect(100, 50, 100, 100, (255, 0, 0));
+
+    image.save_ppm("out.ppm")?;
+    println!("saved to out.ppm");
+    Ok(())
 }

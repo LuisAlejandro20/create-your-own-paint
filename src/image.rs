@@ -1,3 +1,6 @@
+use std::fs::File;
+use std::io::{self, Write};
+
 pub struct Image {
     pub width: usize,
     pub height: usize,
@@ -20,8 +23,8 @@ impl Image {
 
         let i: usize = (x + y * self.width) * 3;
         self.pixels[i] = r;
-        self.pixels[i + 2] = g;
-        self.pixels[i + 3] = b;
+        self.pixels[i + 1] = g;
+        self.pixels[i + 2] = b;
     }
 
     pub fn fill_rect(&mut self, x: usize, y: usize, w: usize, h: usize, rgb: (u8, u8, u8)) {
@@ -30,5 +33,12 @@ impl Image {
                 self.set_pixel(i, j, rgb.0, rgb.1, rgb.2);
             }
         }
+    }
+
+    pub fn save_ppm(&self, path: &str) -> io::Result<()> {
+        let mut f = File::create(path)?;
+        write!(f, "P6\n{} {}\n255\n", self.width, self.height)?;
+        f.write_all(&self.pixels)?;
+        Ok(())
     }
 }
