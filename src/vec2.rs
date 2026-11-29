@@ -1,4 +1,4 @@
-use std::ops::{Add, Sub, Mul};
+use std::ops::{Add, Sub, Mul, Neg};
 use std::fmt;
 /// A 2D Vector, used for positions and sizes on screen.
 #[derive(Clone, Copy, Debug, PartialEq)]
@@ -55,6 +55,13 @@ impl Mul<f32> for Vec2 {
     }
 }
 
+impl Neg for Vec2 {
+    type Output = Vec2;
+    fn neg(self) -> Vec2 {
+        Vec2::new(-self.x, -self.y)
+    }
+}
+
 impl fmt::Display for Vec2 {
     fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
         write!(f, "({}, {})", self.x, self.y)
@@ -70,4 +77,8 @@ pub fn longest(points: &[Vec2]) -> Option<Vec2> {
         }
     }
     best
+}
+
+pub fn distance(a: Vec2, b: Vec2) -> f32 {
+    (b - a).length()
 }
